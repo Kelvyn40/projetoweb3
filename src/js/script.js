@@ -30,5 +30,36 @@ console.log(texto3)
 const precoProduto=199.99;
 const desconto= 0.15; //15%
 const precoFinal = precoProduto * (1 - desconto);
-console.log(precoFinal);
-console.log('R$ ${precoFinal.toFixed(2)}')
+console.log(precoFinal)
+console.log(`R$ ${precoFinal.toFixed(2)}`)
+
+//DOM (DOCUMENT OBJECT MODEL ) MODELO DE DOCUMENTO
+//PERMITE O JAVASCRIPT CONVERSAR COM O NAVEGADOR 
+//PARA MANIPULAR O HTML E CSS.
+
+const titulo = document.getElementById("Titulo");
+titulo.innerText = "Dom transformando o texto";
+titulo.style.color="blue";
+
+const produtos =[
+    {nome: "teclado Gamer", preco:200,emPromocao:true},
+    {nome: "mouse Gamer", preco:150,emPromocao:false},
+    {nome: "monitor", preco:1300,emPromocao:true},
+    {nome: "pade mouse", preco:50,emPromocao:true},
+
+];
+
+console.log(produtos)
+const container=document.getElementById("list-produtos")
+
+function produtosCard(lista){
+    const htmlProddutos= lista.map(item => `
+        <h3>${item.nome}</h3>
+        <p>Preço R$ ${item.preco}</p>
+        ${item.emPromocao ? '<span>Promoção</span>': ''}
+        </div>
+        `).join("");//transforma o array em uma unica string
+
+        container.innerHTML=htmlProddutos;
+}
+produtosCard(produtos);
